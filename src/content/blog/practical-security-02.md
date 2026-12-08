@@ -1,6 +1,6 @@
 ---
 title: "Keep your secrets secret"
-description: 'How to setup WSL with 1Password Environments'
+description: 'How to setup WSL2 with 1Password Environments'
 pubDate: 'Oct 15 2026'
 ---
 
@@ -8,7 +8,9 @@ You’ve got Cursor, Codex, or Claude Code shipping more features in a day than 
 
 .env files were always a bit of a liability, I think every developer has committed a .env file or secret to source control at least once. But now we’ve handed the keys to agents that read everything in the repo, run commands on our behalf, and can be nudged by whatever ends up in their context window. 
 
-The fix isn’t complicated: stop storing secrets in files, and inject them at runtime instead. This post walks through how I set that up with 1Password Environments on WSL.
+The fix isn’t complicated: stop storing secrets in files. You solve this by either injecting secrets at runtime or using a proxy. 
+
+This post walks through how I set that up with 1Password Environments on WSL.
 
 ## What do you need?
 First, install 1Password Desktop on Windows. In settings, go to Developer and turn on "Integrate with 1Password CLI".
@@ -19,7 +21,7 @@ Unzip it, I used this path: `C:\Tools\1PasswordCLI-Beta\`, from WSL that's: `/mn
 
 It's counterintuitive, but we use the Windows CLI so that you can still log in to 1Password through Desktop and Windows Hello. 
 
-WSL needs to know where to find it, so add these to your ~/.bashrc:
+WSL2 needs to know where to find it, so add these to your ~/.bashrc:
 
 ```bash
 alias op="/mnt/c/Tools/1PasswordCLI-Beta/op.exe"
@@ -40,7 +42,7 @@ op --version
 
 ## Install oprun 
 
-oprun is a small open-source project that reimplements 1Password CLI's op run utility in bash for WSL. The original project (https://github.com/jbillington-tnrd/oprun.sh) doesn't currently support Environments, so I've forked it and added that support here: https://github.com/josh-billington/oprun.sh.
+oprun is a small open-source project that reimplements 1Password CLI's op run utility in bash for WSL2. The original project (https://github.com/jbillington-tnrd/oprun.sh) doesn't currently support Environments, so I've forked it and added that support here: https://github.com/josh-billington/oprun.sh.
 
 ```bash
 git clone https://github.com/josh-billington/oprun.sh.git ~/code/oprun.sh
